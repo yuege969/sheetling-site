@@ -40,6 +40,15 @@ p.sub { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
   box-shadow: 0 8px 20px rgba(56, 102, 255, .25);
 }
 .buy:hover { background: var(--blue-dark); }
+
+/* 首页两个入口并排：装扩展是主 CTA（免费、即时），买授权是次要（要付钱、后置）。
+   次要按钮做成描边样式，别让两个实心蓝按钮抢同一眼的注意力。 */
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 0; }
+.buy.ghost {
+  background: transparent; color: var(--blue);
+  border: 1.5px solid rgba(56, 102, 255, .35); box-shadow: none; font-weight: 600;
+}
+.buy.ghost:hover { background: rgba(56, 102, 255, .07); }
 .buy-note { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
 .price { font-weight: 700; }
 
