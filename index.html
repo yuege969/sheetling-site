@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sheetling — turn PDF tables into Excel, locally</title>
-<meta name="description" content="A Chrome and Edge extension that turns tables inside PDFs into real .xlsx files. No upload, no permissions, no account. $14.99 once, three conversions free.">
+<meta name="description" content="A Chrome and Edge extension that turns tables inside PDFs into real .xlsx files. No upload, no permissions, no account. Any single table is free, unlimited exports; Pro is $4.99/mo with a 7-day free trial.">
 <style>/* 构建时被 tools/publish-site.mjs 内联 */</style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -27,16 +27,16 @@ Your file never leaves your computer.</p>
 
 <p class="cta">
   <a class="buy" id="install" href="https://chromewebstore.google.com/detail/sheetling-%E2%80%93-pdf-to-excel/femgiilnecgiaceceipnbgaimjcfhofk" rel="noopener">Add to Chrome — free</a>
-  <a class="buy ghost" id="buy" href="#pricing">or buy a license — <span class="price">$14.99</span> once</a>
+  <a class="buy ghost" id="buy" href="#pricing">or subscribe — <span class="price">$4.99</span>/mo</a>
 </p>
-<p class="buy-note">Three complete conversions free before you pay. No subscription, no account.
-</p>
+<p class="buy-note">One table, unlimited exports — free. Pro adds merging, layout and preview-and-fix. No account.</p>
 
 <div class="freebox">
   <b>Why the numbers are believable:</b> the extension declares <code>"permissions": []</code> and
-  <code>"host_permissions": []</code>, and its page CSP sets <code>connect-src 'self'</code> — so
-  The browser itself blocks any request to an outside domain. You can confirm it in DevTools → Network:
-  zero requests during a conversion.
+  <code>"host_permissions": []</code>, so nothing is granted at install. Its page CSP allows
+  <code>connect-src 'self'</code> plus exactly one optional endpoint (the renewal check), which the browser
+  blocks until you click <b>Refresh license</b> and grant that one domain. Confirm it in DevTools → Network:
+  zero requests while converting.
 </div>
 
 <img class="shot" src="shot-ui.png" alt="Sheetling: a bank statement PDF with the detected table boxed, and the export button">
@@ -55,14 +55,14 @@ Your file never leaves your computer.</p>
 <h2 id="pricing">Pricing</h2>
 <table>
   <tr><th>What</th><th>Price</th><th>Notes</th></tr>
-  <tr><td>Free trial</td><td>Free</td><td>Three complete conversions — whole files, exported in full. Not three pages, no watermark.</td></tr>
-  <tr><td>Sheetling license</td><td class="price">$14.99 once</td><td>Unlimited conversions forever. One-time payment, no subscription, no account, no device limit.</td></tr>
+  <tr><td>Free</td><td>Free</td><td>Any single table, unlimited exports — whole file in, full-quality .xlsx out. Not three pages, no watermark.</td></tr>
+  <tr><td>Sheetling Pro</td><td class="price">$4.99/mo</td><td>Merge a table that continues across pages into one sheet, choose the sheet layout, preview and fix a table before export, and save a layout so next month's identical invoice is one click. $39/yr if you pay yearly. No account, no device limit.</td></tr>
 </table>
 <p>After checkout you receive a license key by email. Open the extension, paste it into the key field in the
-left sidebar, press <b>Activate</b>. The key is verified on your machine — the extension never sends it
-anywhere to check, and it keeps working offline.</p>
+left sidebar, press <b>Activate</b>. The key is verified on your machine and keeps working offline. The one
+time it talks to the network is when you press <b>Refresh license</b> after a renewal.</p>
 <p>
-  <a class="buy" id="buy2" href="#pricing">Buy Sheetling — $14.99</a>
+  <a class="buy" id="buy2" href="#pricing">Subscribe — $4.99/mo</a>
 </p>
 <p class="buy-note">Payments are processed by <a href="https://www.creem.io" rel="noopener">Creem</a>, which acts as
 merchant of record and handles sales tax and receipts. Card and other supported methods are handled on
@@ -79,15 +79,16 @@ Creem's checkout page — this site never sees your payment details.</p>
 
 <h2>Questions</h2>
 
-<details><summary>Does the free trial require an account or a card?</summary>
-<p>No account, no card, no email. Install the extension and convert three files. The key field only appears when
-you want more.</p></details>
+<details><summary>Does the free tier require an account or a card?</summary>
+<p>No account, no card, no email. Install the extension and export any single table, as often as you like.
+A key is only needed for the four Pro capabilities.</p></details>
 
 <details><summary>How do I know my PDF isn't uploaded?</summary>
-<p>The manifest requests no permissions and no host permissions, and the extension's own
-Content-Security-Policy only allows <code>connect-src 'self'</code> — so an outside request is blocked by the browser,
-not by our good intentions. Open DevTools → Network, convert a file, and watch it stay empty. The
-<a href="privacy.html">privacy page</a> has the exact steps.</p></details>
+<p>The manifest grants no permissions and no host permissions at install, and the extension's own
+Content-Security-Policy allows <code>connect-src 'self'</code> plus one optional renewal endpoint that the
+browser blocks until you explicitly grant it. Open DevTools → Network, convert a file, and watch it stay
+empty. The <a href="privacy.html">privacy page</a> has the exact steps — including the one button that can
+make a request (Refresh license) and what it sends (only your key).</p></details>
 
 <details><summary>Which files does it work well on?</summary>
 <p>Invoices (including Chinese e-invoices and English bills), bank statements, expense reports, government
@@ -98,8 +99,10 @@ column alignment or borders.</p></details>
 <p>Drag it, resize it with the bottom-right corner, or draw a new box anywhere on the page. Only the boxes you
 keep are exported.</p></details>
 
-<details><summary>Can I get a refund?</summary>
-<p>Yes — 14 days, no interrogation. See <a href="refund.html">refunds</a>.</p></details>
+<details><summary>Can I try it before paying, and can I get a refund?</summary>
+<p>Pro starts with a <b>7-day free trial</b> — cancel inside the trial and you are not charged. After a payment
+has been taken there are no refunds, including renewals; cancelling stops future charges and you keep access to
+the end of the period. Details on the <a href="refund.html">refunds page</a>.</p></details>
 
 <details><summary>Lost my key / changed computers?</summary>
 <p>Reply to your receipt or email the support address below with your order number and we re-send it. The license
@@ -115,7 +118,7 @@ is not tied to a device count.</p></details>
   </div>
 </footer>
 
-<script id="checkout-config">window.SHEETLING_CHECKOUT = "https://www.creem.io/product/prod_3HYSKRfR7mVwd2UMt6ewbR";</script>
+<script id="checkout-config">window.SHEETLING_CHECKOUT = "https://www.creem.io/product/prod_7TKcvKWp6j0BtOSRGCG6Qj";</script>
 <script>
   // 结账链接由构建脚本注入（单一真源：extension-src/config.js 的 BUY_URL）。
   // 站点上不写第二份：改价格/换链接只改一处，扩展和官网不会各说一套。
