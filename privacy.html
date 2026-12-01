@@ -107,10 +107,11 @@ only when you click "Refresh license" and approve that one domain — it sends y
   <li><b>Why the conversion path has no exit:</b> <code>manifest.json</code> declares <code>"permissions": []</code> and <code>"host_permissions": []</code>, so nothing is granted at install and the extension cannot read the pages you visit. The page CSP allows <code>connect-src 'self'</code> plus a single optional renewal endpoint, which the browser blocks until you authorise it. The PDF engine (pdf.js), fonts and CJK cmaps are bundled locally — nothing is fetched from a CDN.</li>
   <li><b>Where files go:</b> the .xlsx is generated in your browser and saved through a Blob URL to your own download folder. Nothing is uploaded.</li>
   <li><b>Verify it yourself:</b> open DevTools → Network, convert a PDF, and observe zero requests.</li>
-  <li><b>Third parties:</b> no analytics, ads, crash reporting or A/B testing SDKs. Payment is handled by Creem as merchant of record. If you installed the extension from the Chrome Web Store, the store handles installation data under its own policy.</li>
+  <li><b>Third parties:</b> no analytics, ads, crash reporting or A/B testing SDKs. Payment is handled by Creem as merchant of record; the renewal check sends only your licence key. If you installed the extension from the Chrome Web Store, the store handles installation data under its own policy.</li>
   <li><b>Children:</b> not directed to children under 13; no personal data is collected from anyone.</li>
   <li><b>Contact:</b> <a href="mailto:yuege969dev@gmail.com">yuege969dev@gmail.com</a></li>
 </ul>
+
 <footer>
   <p>唯一真源：<a href="https://github.com/yuege969/sheetling/blob/main/store/privacy.html">sheetling / store/privacy.html</a>　·　本页由脚本生成，请勿直接编辑。</p>
   Sheetling · 本页可离线保存，也可自行部署到任意静态托管。
