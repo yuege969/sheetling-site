@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sheetling — turn PDF tables into Excel, locally</title>
+<title>Tabuleto — turn PDF tables into Excel, locally</title>
 <meta name="description" content="A Chrome and Edge extension that turns tables inside PDFs into real .xlsx files. No upload, no permissions, no account. Any single table is free, unlimited exports; Pro is $4.99/mo with a 7-day free trial.">
 <style>/* 构建时被 tools/publish-site.mjs 内联 */</style>
 <link rel="stylesheet" href="style.css">
@@ -11,7 +11,7 @@
 <body>
 
 <header class="nav">
-  <div class="mark"><img src="icon-128.png" alt=""> Sheetling</div>
+  <div class="mark"><img src="icon-128.png" alt=""> Tabuleto</div>
   <nav>
     <a href="#pricing">Pricing</a>
     <a href="terms.html">Terms</a>
@@ -26,7 +26,7 @@ It reads the PDF's own text layer and vector rules inside your browser and build
 Your file never leaves your computer.</p>
 
 <p class="cta">
-  <a class="buy" id="install" href="https://chromewebstore.google.com/detail/sheetling-%E2%80%93-pdf-to-excel/femgiilnecgiaceceipnbgaimjcfhofk" rel="noopener">Add to Chrome — free</a>
+  <a class="buy" id="install" href="https://chromewebstore.google.com/detail/tabuleto-%E2%80%93-pdf-to-excel/femgiilnecgiaceceipnbgaimjcfhofk" rel="noopener">Add to Chrome — free</a>
   <a class="buy ghost" id="buy" href="#pricing">or subscribe — <span class="price">$4.99</span>/mo</a>
 </p>
 <p class="buy-note">One table, unlimited exports — free. Pro adds merging, layout and preview-and-fix. No account.</p>
@@ -39,7 +39,7 @@ Your file never leaves your computer.</p>
   zero requests while converting.
 </div>
 
-<img class="shot" src="shot-ui.png" alt="Sheetling: a bank statement PDF with the detected table boxed, and the export button">
+<img class="shot" src="shot-ui.png" alt="Tabuleto: a bank statement PDF with the detected table boxed, and the export button">
 <p class="shot-cap">The actual extension window: detected tables come up as boxes you can drag, resize or drop before exporting. Real PDF, no mockup.</p>
 
 <h2>What you get</h2>
@@ -56,7 +56,7 @@ Your file never leaves your computer.</p>
 <table>
   <tr><th>What</th><th>Price</th><th>Notes</th></tr>
   <tr><td>Free</td><td>Free</td><td>Any single table, unlimited exports — whole file in, full-quality .xlsx out. Not three pages, no watermark.</td></tr>
-  <tr><td>Sheetling Pro</td><td class="price">$4.99/mo</td><td>Merge a table that continues across pages into one sheet, choose the sheet layout, preview and fix a table before export, and save a layout so next month's identical invoice is one click. $39/yr if you pay yearly. No account, no device limit.</td></tr>
+  <tr><td>Tabuleto Pro</td><td class="price">$4.99/mo</td><td>Merge a table that continues across pages into one sheet, choose the sheet layout, preview and fix a table before export, and save a layout so next month's identical invoice is one click. $39/yr if you pay yearly. No account, no device limit.</td></tr>
 </table>
 <p>After checkout you receive a license key by email. Open the extension, paste it into the key field in the
 left sidebar, press <b>Activate</b>. The key is verified on your machine and keeps working offline. The one
@@ -109,7 +109,7 @@ the end of the period. Details on the <a href="refund.html">refunds page</a>.</p
 is not tied to a device count.</p></details>
 
 <footer>
-  <div>Sheetling is a Chrome and Edge extension by an independent developer. Sold through Creem as merchant of record.</div>
+  <div>Tabuleto is a Chrome and Edge extension by an independent developer. Sold through Creem as merchant of record.</div>
   <div class="row">
     <a href="mailto:yuege969dev@gmail.com">yuege969dev@gmail.com</a>
     <a href="terms.html">Terms of Service</a>
@@ -118,12 +118,12 @@ is not tied to a device count.</p></details>
   </div>
 </footer>
 
-<script id="checkout-config">window.SHEETLING_CHECKOUT = "https://www.creem.io/product/prod_7TKcvKWp6j0BtOSRGCG6Qj";</script>
+<script id="checkout-config">window.TABULETO_CHECKOUT = "https://www.creem.io/product/prod_7TKcvKWp6j0BtOSRGCG6Qj";</script>
 <script>
   // 结账链接由构建脚本注入（单一真源：extension-src/config.js 的 BUY_URL）。
   // 站点上不写第二份：改价格/换链接只改一处，扩展和官网不会各说一套。
   document.querySelectorAll('#buy, #buy2').forEach((a) => {
-    const url = window.SHEETLING_CHECKOUT || '';
+    const url = window.TABULETO_CHECKOUT || '';
     if (url) a.setAttribute('href', url); else a.textContent = 'Checkout link not configured yet';
   });
 </script>

@@ -1,4 +1,4 @@
-/* Sheetling 站点样式：和 store/privacy.html 同一套色板，避免"官网和隐私页像两个产品" */
+/* Tabuleto 站点样式：和 store/privacy.html 同一套色板，避免"官网和隐私页像两个产品" */
 :root {
   --ink: #15151b;
   --muted: #6a6a76;
